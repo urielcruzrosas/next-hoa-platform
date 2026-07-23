@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+pnpm lint-staged 2>/dev/null || pnpm lint
