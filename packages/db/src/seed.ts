@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { getDb, getRawSql } from './client';
 import { tenants, roles, users } from './schema';
 

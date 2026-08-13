@@ -1,3 +1,4 @@
+export const runtime = 'nodejs';
 import { NextResponse, type NextRequest } from 'next/server';
 import { verifyAccessToken } from '@hoa/auth';
 import { enforceZeroTrust } from '@hoa/core';
