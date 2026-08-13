@@ -1,4 +1,4 @@
-import { pgTable, uuid, primaryKey } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, unique } from 'drizzle-orm/pg-core';
 import { tenants } from './tenants';
 import { users } from './users';
 import { roles } from './roles';
@@ -18,6 +18,9 @@ export const userRoles = pgTable(
       .references(() => roles.id, { onDelete: 'cascade' }),
   },
   (table) => ({
-    uniqueUserRole: primaryKey({ columns: [table.userId, table.roleId] }),
-  }),
+    uniqueUserRole: unique('user_roles_user_id_role_id_unique').on(
+      table.userId,
+      table.roleId
+    ),
+  })
 );

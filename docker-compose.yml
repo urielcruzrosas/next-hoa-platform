@@ -8,7 +8,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: infra/docker/Dockerfile.web
+      dockerfile: Dockerfile.web
     restart: unless-stopped
     env_file:
       - .env
@@ -46,8 +46,8 @@ services:
       retries: 5
     # Not exposed publicly on the VPS — only reachable from the `web` service.
     # Uncomment to allow host-machine access (e.g. for drizzle-kit studio):
-    # ports:
-    #   - "127.0.0.1:5432:5432"
+    ports:
+      - "127.0.0.1:5432:5432"
 
   redis:
     image: redis:7-alpine
